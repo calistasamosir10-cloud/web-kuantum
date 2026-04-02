@@ -1,0 +1,1662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Identifikasi Miskonsepsi Spin & Momentum Sudut · Remediasi Digital</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: #020617;
+            color: #f0f4ff;
+            overflow-x: hidden;
+        }
+
+        #loginOverlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(1, 5, 18, 0.98);
+            backdrop-filter: blur(20px);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-card {
+            background: #0e173b;
+            border-radius: 70px;
+            padding: 50px;
+            width: 550px;
+            border: 2px solid #4d6bef;
+            box-shadow: 0 0 120px #2e46b0;
+        }
+
+        .login-card h2 {
+            font-size: 2.2rem;
+            font-weight: 300;
+            color: #c6d6ff;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        .login-card h3 {
+            font-size: 1.3rem;
+            color: #ffd966;
+            margin-bottom: 30px;
+        }
+
+        .login-card input {
+            width: 100%;
+            padding: 18px 28px;
+            background: #1c2966;
+            border: 1px solid #6f8cff;
+            border-radius: 60px;
+            color: white;
+            font-size: 1.2rem;
+            margin: 15px 0;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 18px;
+            background: #2f44a3;
+            border: none;
+            border-radius: 60px;
+            color: white;
+            font-size: 1.3rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 0 40px #415dd4;
+        }
+
+        .guest-link {
+            text-align: center;
+            color: #adc0ff;
+            margin-top: 25px;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        .music-zone {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #121d4edd;
+            backdrop-filter: blur(16px);
+            border: 1px solid #5d7aff;
+            border-radius: 70px;
+            padding: 15px 30px;
+            z-index: 9000;
+            display: flex;
+            gap: 30px;
+        }
+
+        .music-zone button {
+            background: none;
+            border: none;
+            color: #d9e4ff;
+            font-size: 2.2rem;
+            cursor: pointer;
+        }
+
+        .app-container {
+            display: flex;
+        }
+
+        .sidebar {
+            width: 120px;
+            background: #0a112b;
+            border-right: 1px solid #2f4077;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 0;
+            gap: 45px;
+            height: 100vh;
+            position: sticky;
+            top: 0;
+        }
+
+        .nav-icon {
+            font-size: 2.8rem;
+            color: #8ea2f5;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .nav-icon:hover, .nav-icon.active {
+            color: white;
+            text-shadow: 0 0 40px #7f9eff;
+        }
+
+        .main {
+            flex: 1;
+            padding: 35px 45px;
+        }
+
+        .page { display: none; }
+        .active-page { display: block; }
+
+        .glass-deep {
+            background: rgba(8, 15, 39, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid #3e5bc2;
+            border-radius: 70px;
+            padding: 40px;
+            box-shadow: 0 30px 60px -15px black, 0 0 0 1px #4d6de0 inset, 0 0 70px #273c96;
+        }
+
+        .btn {
+            background: #1d2f70;
+            border: 1px solid #6a88ff;
+            padding: 16px 36px;
+            border-radius: 60px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 0 30px #314baa;
+            font-size: 1.2rem;
+            margin: 8px;
+            transition: all 0.2s;
+        }
+
+        .btn:hover {
+            background: #2a3f96;
+            transform: scale(1.05);
+        }
+
+        .sim-canvas {
+            width: 100%;
+            height: 750px;
+            background: #0b143d;
+            border-radius: 70px;
+            border: 4px solid #4059cf;
+            margin: 25px 0;
+            box-shadow: 0 0 60px #263683;
+        }
+
+        .control-panel {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+            padding: 25px;
+            background: #0f1b4a;
+            border-radius: 60px;
+            border: 1px solid #5d7aff;
+        }
+
+        .slider-container {
+            flex: 1;
+            min-width: 200px;
+            background: #16245e;
+            padding: 15px 20px;
+            border-radius: 40px;
+        }
+
+        .slider-container label {
+            display: block;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: #b5c8ff;
+            font-weight: 600;
+        }
+
+        input[type=range] {
+            width: 100%;
+            height: 12px;
+            background: #25377a;
+            border-radius: 10px;
+            -webkit-appearance: none;
+        }
+
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 30px;
+            height: 30px;
+            background: #6f8cff;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 0 25px #6f8cff;
+            border: 2px solid white;
+        }
+
+        .stats-panel {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+
+        .stat-card {
+            background: #1a2a62;
+            border-radius: 40px;
+            padding: 20px 30px;
+            min-width: 200px;
+            border-left: 8px solid;
+            box-shadow: 0 10px 0 #0f1a40;
+        }
+
+        .stat-card.blue { border-left-color: #3b82f6; }
+        .stat-card.red { border-left-color: #ef4444; }
+        .stat-card.purple { border-left-color: #a855f7; }
+        .stat-card.green { border-left-color: #10b981; }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 10px 0;
+        }
+
+        .misconception-box {
+            background: #2d1a4a;
+            border-radius: 40px;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 10px solid #ff6b6b;
+        }
+
+        .misconception-box h4 {
+            color: #ffb86b;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .physics-explanation {
+            background: #0a1240;
+            border-radius: 50px;
+            padding: 35px;
+            margin-top: 25px;
+            border-left: 15px solid #6f8cff;
+            border-right: 1px solid #3d5fd0;
+        }
+
+        .physics-explanation h3 {
+            color: #ffd966;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .physics-explanation p {
+            font-size: 1.3rem;
+            line-height: 1.7;
+            color: #d0dcff;
+            margin: 15px 0;
+        }
+
+        .math-block {
+            background: #121f51;
+            border-radius: 40px;
+            padding: 20px 30px;
+            font-family: 'Courier New', monospace;
+            font-size: 1.4rem;
+            border: 2px solid #7089ff;
+            margin: 15px 0;
+        }
+
+        .log-panel {
+            background: #0d1947;
+            border-radius: 40px;
+            padding: 20px;
+            max-height: 150px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 1.1rem;
+            border: 1px solid #5a77dd;
+            margin: 15px 0;
+        }
+
+        .log-entry {
+            padding: 5px;
+            border-bottom: 1px solid #2a3a7a;
+            color: #a5c0ff;
+        }
+
+        .four-tier-container {
+            background: #13245a;
+            border-radius: 60px;
+            padding: 30px;
+            margin: 20px 0;
+        }
+
+        .tier-question {
+            background: #1e316e;
+            border-radius: 40px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .tier-question h4 {
+            color: #ffd966;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+
+        .tier-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .tier-option {
+            background: #253b7a;
+            border-radius: 30px;
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .tier-option:hover {
+            background: #3450a0;
+            transform: translateX(5px);
+        }
+
+        .tier-option input {
+            margin-right: 10px;
+            transform: scale(1.2);
+        }
+
+        .confidence-level {
+            margin: 20px 0;
+            padding: 15px;
+            background: #1b2d60;
+            border-radius: 30px;
+        }
+
+        .confidence-level label {
+            display: block;
+            margin: 10px 0;
+        }
+
+        .materi-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .materi-item {
+            background: #172559;
+            border-left: 20px solid #6d8bff;
+            border-radius: 60px;
+            padding: 22px 35px;
+            font-size: 1.5rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 12px 0 #0e1940;
+        }
+
+        .materi-item:hover {
+            background: #233782;
+            transform: translateY(-3px);
+        }
+
+        .materi-konten {
+            background: #0f1b4a;
+            border-radius: 60px;
+            padding: 40px;
+            border: 2px solid #5a78f0;
+            margin-top: 20px;
+        }
+
+        .back-btn {
+            margin-bottom: 25px;
+            display: inline-block;
+        }
+
+        .soal-box {
+            background: #132056;
+            border-radius: 50px;
+            padding: 28px;
+            margin-bottom: 20px;
+        }
+
+        .soal-box p { 
+            font-size: 1.4rem; 
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        .soal-box label { 
+            display: block; 
+            margin: 12px 0 12px 30px; 
+            font-size: 1.3rem;
+            padding: 8px 15px;
+            background: #1e2a62;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .soal-box label:hover {
+            background: #2e3e82;
+            transform: translateX(10px);
+        }
+
+        table { 
+            width: 100%; 
+            border-collapse: collapse; 
+        }
+        th, td { 
+            padding: 18px; 
+            border-bottom: 2px solid #3f60cf; 
+            text-align: left;
+            font-size: 1.2rem;
+        }
+        th {
+            background: #1e2d66;
+            color: #ffd966;
+        }
+    </style>
+</head>
+<body>
+    <!-- LOGIN (wajib nama) -->
+    <div id="loginOverlay">
+        <div class="login-card">
+            <h2>⚛️ Identifikasi Miskonsepsi Mahasiswa</h2>
+            <h3>Spin Up/Down & Momentum Sudut Kuantum · Remediasi Digital</h3>
+            <input type="text" id="loginName" placeholder="Masukkan Nama Lengkap" value="">
+            <input type="password" id="loginPass" placeholder="Password (untuk admin)">
+            <button class="login-btn" id="loginBtn">MASUK & MULAI</button>
+            <div class="guest-link" id="guestMode">Lanjut sebagai Partisipan (tanpa admin)</div>
+        </div>
+    </div>
+
+    <!-- MUSIC -->
+    <div class="music-zone">
+        <button id="playMusic"><i class="fas fa-play"></i></button>
+        <button id="nextMusic"><i class="fas fa-forward"></i></button>
+        <span id="musicLabel" style="color:#bdcbff;">🌀 Quantum Remediation</span>
+    </div>
+
+    <!-- APP -->
+    <div class="app-container">
+        <div class="sidebar">
+            <i class="fas fa-atom" style="font-size: 3.5rem; color: #adc2ff;"></i>
+            <div style="display: flex; flex-direction: column; gap: 40px;">
+                <i class="nav-icon fas fa-home" data-page="home"></i>
+                <i class="nav-icon fas fa-book" data-page="materi"></i>
+                <i class="nav-icon fas fa-magnet" data-page="sim1"></i>
+                <i class="nav-icon fas fa-arrow-up" data-page="sim2"></i>
+                <i class="nav-icon fas fa-plus" data-page="sim3"></i>
+                <i class="nav-icon fas fa-clipboard-list" data-page="pretest"></i>
+                <i class="nav-icon fas fa-pen" data-page="posttest"></i>
+                <i class="nav-icon fas fa-crown" data-page="admin" style="color: #ffdb7e;"></i>
+            </div>
+        </div>
+
+        <div class="main" id="main">
+            <!-- HOME -->
+            <div id="home" class="page active-page">
+                <div class="glass-deep">
+                    <h1 style="font-size: 2.8rem; font-weight: 300; line-height: 1.4;">⚛️ Identifikasi Miskonsepsi Mahasiswa pada Konsep Spin Up, Spin Down, dan Momentum Sudut Kuantum serta Remediasinya melalui Media Simulasi Web</h1>
+                    <p style="font-size: 1.8rem; background: #111f55; padding: 30px; border-radius: 80px; margin: 40px 0;">
+                        <i class="fas fa-question-circle" style="color: #ffae7a;"></i> “Mahasiswa sering salah memahami spin sebagai rotasi fisik elektron, padahal ini adalah sifat intrinsik kuantum.”
+                    </p>
+                    
+                    <div class="misconception-box">
+                        <h4>📊 Miskonsepsi Umum:</h4>
+                        <p>• Spin dianggap sebagai rotasi fisik seperti bola kecil yang berputar</p>
+                        <p>• Momentum sudut dianggap kontinu (bukan diskrit)</p>
+                        <p>• Spin up/down dianggap sebagai gerakan naik/turun secara fisik</p>
+                        <p>• Ketidakpahaman tentang kuantisasi ruang dan proyeksi momentum sudut</p>
+                    </div>
+                    
+                    <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+                        <button class="btn" data-nav="pretest">📋 PRE-TEST (Four-Tier)</button>
+                        <button class="btn" data-nav="materi">📘 MODUL REMEDIASI</button>
+                        <button class="btn" data-nav="sim1">🧲 SIMULASI 1: Stern-Gerlach</button>
+                        <button class="btn" data-nav="sim2">🌀 SIMULASI 2: Kuantisasi L</button>
+                        <button class="btn" data-nav="sim3">➕ SIMULASI 3: Total J</button>
+                        <button class="btn" data-nav="posttest">📝 POST-TEST (10 SOAL)</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MATERI -->
+            <div id="materi" class="page">
+                <div class="glass-deep">
+                    <h2 style="font-size: 2.5rem;">📘 MODUL REMEDIASI MISKONSEPSI</h2>
+                    <div class="materi-list" id="materiList"></div>
+                    <div id="materiKonten" class="materi-konten" style="display: none;">
+                        <button class="btn back-btn" id="backToMateri"><i class="fas fa-arrow-left"></i> KEMBALI KE DAFTAR</button>
+                        <div id="isiMateriDetail"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SIM 1: Stern-Gerlach -->
+            <div id="sim1" class="page">
+                <div class="glass-deep">
+                    <h2><i class="fas fa-magnet"></i> STERN-GERLACH: Spin Bukan Rotasi Klasik</h2>
+                    <canvas id="sgCanvas" class="sim-canvas" width="1400" height="750"></canvas>
+                    
+                    <div class="control-panel">
+                        <div class="slider-container">
+                            <label>θ (sudut polar) <span style="color:#ffd966">↕️ arah spin</span></label>
+                            <input type="range" id="thetaSlider" min="0" max="180" value="60">
+                            <div style="text-align: center; margin-top: 10px; font-size: 1.8rem;"><span id="thetaValue">60°</span></div>
+                        </div>
+                        <div class="slider-container">
+                            <label>φ (fase) <span style="color:#ffd966">🔄 rotasi fase</span></label>
+                            <input type="range" id="phiSlider" min="0" max="360" value="45">
+                            <div style="text-align: center; margin-top: 10px; font-size: 1.8rem;"><span id="phiValue">45°</span></div>
+                        </div>
+                        <select id="sgAxis" class="btn" style="background:#1a2c6d; font-size: 1.3rem; padding: 20px 40px;">
+                            <option value="z">⚡ SUMBU Z (kuantisasi standar)</option>
+                            <option value="x">🔴 SUMBU X (basis superposisi)</option>
+                            <option value="y">🟢 SUMBU Y (basis fase kompleks)</option>
+                        </select>
+                    </div>
+
+                    <div style="display: flex; gap: 20px; margin: 20px 0;">
+                        <button class="btn" id="sgShoot" style="background: #2563eb; flex: 2;">🔥 TEMBAK 200 ELEKTRON</button>
+                        <button class="btn" id="sgReset" style="background: #4b5563; flex: 1;">⟲ RESET</button>
+                    </div>
+
+                    <div class="stats-panel">
+                        <div class="stat-card blue">
+                            <div>↑ SPIN UP (+ħ/2)</div>
+                            <div class="stat-value" id="sgUp">0</div>
+                            <div>elektron</div>
+                        </div>
+                        <div class="stat-card red">
+                            <div>↓ SPIN DOWN (-ħ/2)</div>
+                            <div class="stat-value" id="sgDown">0</div>
+                            <div>elektron</div>
+                        </div>
+                        <div class="stat-card purple">
+                            <div>📊 PROBABILITAS UP</div>
+                            <div class="stat-value" id="probDisplay">0.750</div>
+                            <div>P(↑)</div>
+                        </div>
+                    </div>
+
+                    <div class="misconception-box">
+                        <h4>⚠️ MISKONSEPSI YANG DIREMEDIASI:</h4>
+                        <p><strong>"Spin adalah elektron yang berputar seperti bola kecil"</strong> → FAKTA: Spin adalah momentum sudut intrinsik, tidak ada analogi klasik. Hasil pengukuran selalu ±ħ/2, tidak kontinu.</p>
+                    </div>
+
+                    <div class="log-panel" id="sgLog">
+                        <div class="log-entry">⏺️ Sistem siap. θ=60°, φ=45°, sumbu Z</div>
+                    </div>
+
+                    <div class="physics-explanation" id="sgExplanation">
+                        <h3>🔬 ANALISIS REAL-TIME</h3>
+                        <p id="sgExplanationText">|ψ⟩ = cos(30.0°)|+z⟩ + e^{i45°} sin(30.0°)|-z⟩</p>
+                        <p id="sgProbabilityText">Pada sumbu Z: P(↑) = cos²(30.0°) = 0.750</p>
+                        <p id="sgEffectText">🔄 θ=60°: spin cenderung ke arah sumbu z positif</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SIM 2: Kuantisasi L dengan VEKTOR SANGAT BESAR -->
+            <div id="sim2" class="page">
+                <div class="glass-deep">
+                    <h2><i class="fas fa-arrow-up"></i> KUANTISASI MOMENTUM SUDUT L (BUKAN KONTINU)</h2>
+                    
+                    <div class="control-panel">
+                        <div class="slider-container">
+                            <label>l (bilangan kuantum) <span style="color:#ffd966">📏 panjang vektor</span></label>
+                            <input type="range" id="lSlider" min="0" max="4" step="1" value="2">
+                            <div style="text-align: center; margin-top: 10px; font-size: 3rem;"><span id="lValue">2</span></div>
+                        </div>
+                        <div class="slider-container">
+                            <label>m (proyeksi) <span style="color:#ffd966">⬆️ arah ke z</span></label>
+                            <input type="range" id="mSlider" min="-2" max="2" step="1" value="0">
+                            <div style="text-align: center; margin-top: 10px; font-size: 3rem;"><span id="mValue">0</span></div>
+                        </div>
+                    </div>
+
+                    <canvas id="lCanvas" class="sim-canvas" width="1400" height="750"></canvas>
+
+                    <div class="stats-panel">
+                        <div class="stat-card blue">
+                            <div>📐 |L| = √(l(l+1))ħ</div>
+                            <div class="stat-value" id="Lmagnitude">2.45</div>
+                            <div>ħ (TETAP)</div>
+                        </div>
+                        <div class="stat-card red">
+                            <div>📏 Lz = mħ</div>
+                            <div class="stat-value" id="LzValue">0.00</div>
+                            <div>ħ</div>
+                        </div>
+                        <div class="stat-card purple">
+                            <div>📐 θ = arccos(m/|L|)</div>
+                            <div class="stat-value" id="thetaLValue">90.0°</div>
+                            <div>dari sumbu z</div>
+                        </div>
+                    </div>
+
+                    <div class="misconception-box">
+                        <h4>⚠️ MISKONSEPSI YANG DIREMEDIASI:</h4>
+                        <p><strong>"Momentum sudut dapat memiliki nilai dan arah sembarang"</strong> → FAKTA: |L| = √(l(l+1))ħ TETAP untuk l tertentu, dan hanya m = -l sampai +l yang diizinkan. Inilah KUANTISASI RUANG!</p>
+                    </div>
+
+                    <div class="log-panel" id="lLog">
+                        <div class="log-entry">⏺️ l=2, m=0. |L|=2.45ħ, Lz=0ħ</div>
+                    </div>
+
+                    <div class="physics-explanation" id="lExplanation">
+                        <h3>🔬 ANALISIS REAL-TIME</h3>
+                        <p id="lExplanationText1">l = 2 → |L| = √(2×3)ħ = √6 ħ = 2.45 ħ (TETAP)</p>
+                        <p id="lExplanationText2">m = 0 → Lz = 0 ħ, θ = 90° dari sumbu z</p>
+                        <p id="lEffectText">🔄 Saat m berubah, vektor berputar dengan panjang tetap</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SIM 3: J = L + S dengan VEKTOR SANGAT PANJANG (skala 4.0) -->
+            <div id="sim3" class="page">
+                <div class="glass-deep">
+                    <h2><i class="fas fa-plus-circle"></i> MOMENTUM TOTAL J = L + S (VEKTOR SANGAT PANJANG)</h2>
+                    
+                    <div class="control-panel">
+                        <div class="slider-container">
+                            <label>θ_L <span style="color:#3b82f6">🔵 arah L</span></label>
+                            <input type="range" id="thetaLSlider" min="0" max="180" value="45">
+                            <div style="font-size: 1.8rem;"><span id="thetaLSliderVal">45°</span></div>
+                        </div>
+                        <div class="slider-container">
+                            <label>φ_L <span style="color:#3b82f6">🔄 rotasi L</span></label>
+                            <input type="range" id="phiLSlider" min="0" max="360" value="30">
+                            <div style="font-size: 1.8rem;"><span id="phiLSliderVal">30°</span></div>
+                        </div>
+                        <div class="slider-container">
+                            <label>θ_S <span style="color:#ec4899">🔴 arah S</span></label>
+                            <input type="range" id="thetaSSlider" min="0" max="180" value="60">
+                            <div style="font-size: 1.8rem;"><span id="thetaSSliderVal">60°</span></div>
+                        </div>
+                        <div class="slider-container">
+                            <label>φ_S <span style="color:#ec4899">🔄 rotasi S</span></label>
+                            <input type="range" id="phiSSlider" min="0" max="360" value="90">
+                            <div style="font-size: 1.8rem;"><span id="phiSSliderVal">90°</span></div>
+                        </div>
+                    </div>
+
+                    <canvas id="jCanvas" class="sim-canvas" width="1400" height="750"></canvas>
+
+                    <div class="stats-panel">
+                        <div class="stat-card blue">
+                            <div>🔵 |L| = √2 ħ</div>
+                            <div class="stat-value">1.41 ħ</div>
+                        </div>
+                        <div class="stat-card red">
+                            <div>🔴 |S| = √0.75 ħ</div>
+                            <div class="stat-value">0.87 ħ</div>
+                        </div>
+                        <div class="stat-card purple">
+                            <div>🟣 |J| = |L+S|</div>
+                            <div class="stat-value" id="Jmagnitude">2.03</div>
+                            <div>ħ</div>
+                        </div>
+                        <div class="stat-card green">
+                            <div>📐 Nilai j yang mungkin</div>
+                            <div class="stat-value">½ atau ³/₂</div>
+                        </div>
+                    </div>
+
+                    <div class="misconception-box">
+                        <h4>⚠️ MISKONSEPSI YANG DIREMEDIASI:</h4>
+                        <p><strong>"Momentum sudut total hanya jumlah biasa"</strong> → FAKTA: J = L + S, tetapi nilai j terkuantisasi: |l-s| ≤ j ≤ l+s. Untuk l=1, s=½, j = ½ atau ³/₂.</p>
+                    </div>
+
+                    <div class="log-panel" id="jLog">
+                        <div class="log-entry">⏺️ L(45°,30°), S(60°,90°) → J = 2.03 ħ</div>
+                    </div>
+
+                    <div class="physics-explanation" id="jExplanation">
+                        <h3>🔬 ANALISIS REAL-TIME - VEKTOR SANGAT PANJANG (SKALA 4.0)</h3>
+                        <p id="jExplanationText1">L = 1.41 ħ pada arah (θ=45°, φ=30°)</p>
+                        <p id="jExplanationText2">S = 0.87 ħ pada arah (θ=60°, φ=90°)</p>
+                        <p id="jEffectText">🔄 Hasil J = L + S = <span id="jVectorSum">2.03 ħ</span>. Vektor J sangat panjang dengan skala 4.0</p>
+                        <p id="jRangeText">📏 Rentang J yang mungkin: dari |L-S| = 0.54 ħ sampai L+S = 2.28 ħ</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PRE-TEST Four-Tier -->
+            <div id="pretest" class="page">
+                <div class="glass-deep">
+                    <h2 style="font-size: 2.2rem; margin-bottom: 30px;">📋 PRE-TEST DIAGNOSTIK FOUR-TIER</h2>
+                    <p style="font-size: 1.3rem; margin-bottom: 30px; background: #1d2d62; padding: 20px; border-radius: 50px;">Identifikasi miskonsepsi sebelum remediasi</p>
+                    
+                    <div id="fourTierContainer" class="four-tier-container"></div>
+                    
+                    <div style="display: flex; gap: 20px; margin-top: 30px;">
+                        <button class="btn" id="submitPretest" style="background: #2563eb;">✅ SUBMIT PRE-TEST</button>
+                        <button class="btn" id="resetPretest" style="background: #4b5563;">⟲ RESET</button>
+                    </div>
+                    
+                    <div id="pretestResult" style="font-size: 1.8rem; margin-top: 30px;"></div>
+                </div>
+            </div>
+
+            <!-- POST TEST 10 SOAL LENGKAP (SESUAI PERMINTAAN) -->
+            <div id="posttest" class="page">
+                <div class="glass-deep">
+                    <h2 style="font-size: 2.2rem; margin-bottom: 30px;">📝 POST-TEST (10 SOAL) - Evaluasi Remediasi</h2>
+                    <div style="display: flex; gap: 20px; margin-bottom: 30px; flex-wrap: wrap;">
+                        <input type="text" id="postName" placeholder="Nama Lengkap" style="background:#182868; border-radius:60px; padding:18px 30px; width:400px; border:2px solid #6b88ff; color:white; font-size:1.2rem;">
+                        <button class="btn" id="submitPost" style="background: #2563eb;">✅ SUBMIT JAWABAN</button>
+                        <button class="btn" id="resetPost" style="background: #4b5563;">⟲ RESET JAWABAN</button>
+                    </div>
+                    
+                    <div id="soalContainer" style="max-height: 600px; overflow-y: auto; padding-right: 20px;"></div>
+                    
+                    <div id="postScore" style="font-size: 2.5rem; margin-top: 30px; text-align: center; padding: 20px;"></div>
+                </div>
+            </div>
+
+            <!-- ADMIN -->
+            <div id="admin" class="page">
+                <div class="glass-deep" style="border: 3px solid gold;" id="adminPanel">
+                    <h2 style="color:gold; font-size: 2.5rem;">👑 ADMIN DASHBOARD</h2>
+                    <h3 style="margin: 20px 0;">Data Identifikasi Miskonsepsi & Hasil Remediasi</h3>
+                    
+                    <div style="margin: 30px 0;">
+                        <button class="btn" id="downloadCSV" style="background: #7e22ce;">📥 DOWNLOAD REKAP CSV</button>
+                        <button class="btn" id="clearData" style="background: #b91c1c;">🗑️ HAPUS SEMUA DATA</button>
+                    </div>
+                    
+                    <div style="overflow-x: auto;">
+                        <table id="rekapTable">
+                            <tr><th>Nama</th><th>Pre-Test</th><th>Post-Test</th><th>Peningkatan</th><th>Miskonsepsi Teridentifikasi</th></tr>
+                        </table>
+                    </div>
+                </div>
+                <div id="guestAdminMsg" style="background:#1f1950; border-radius:60px; padding:40px; font-size:2rem; margin-top:30px; border:2px solid #c89eff; text-align: center;">
+                    🔒 HANYA ADMIN DENGAN PASSWORD YANG DAPAT AKSES
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AUDIO -->
+    <audio id="trackA" loop><source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+    <audio id="trackB" loop><source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"></audio>
+    <audio id="trackC" loop><source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3"></audio>
+
+    <script>
+        (function() {
+            // ---------- LOGIN (wajib nama) ----------
+            const overlay = document.getElementById('loginOverlay');
+            const loginName = document.getElementById('loginName');
+            const loginPass = document.getElementById('loginPass');
+            const loginBtn = document.getElementById('loginBtn');
+            const guestBtn = document.getElementById('guestMode');
+            let isAdmin = false;
+            let currentUser = '';
+
+            function finishLogin(adminStatus) {
+                const name = loginName.value.trim();
+                if(name === '') {
+                    alert('Silakan masukkan nama Anda!');
+                    return;
+                }
+                
+                isAdmin = adminStatus;
+                currentUser = name;
+                overlay.style.opacity = '0';
+                setTimeout(() => overlay.style.display = 'none', 500);
+                document.getElementById('adminPanel').style.display = isAdmin ? 'block' : 'none';
+                document.getElementById('guestAdminMsg').style.display = isAdmin ? 'none' : 'block';
+                document.getElementById('postName').value = name;
+                renderTable();
+            }
+
+            loginBtn.addEventListener('click', () => {
+                if(loginPass.value === 'KUANTUMASYIK') finishLogin(true);
+                else { 
+                    if(loginPass.value !== '') alert('Password salah, masuk sebagai partisipan');
+                    finishLogin(false); 
+                }
+            });
+            
+            guestBtn.addEventListener('click', () => finishLogin(false));
+
+            // ---------- MUSIC ----------
+            const tracks = [document.getElementById('trackA'), document.getElementById('trackB'), document.getElementById('trackC')];
+            let curTrack = 0, playing = false;
+            const playBtn = document.getElementById('playMusic');
+            const nextBtn = document.getElementById('nextMusic');
+            const musicLabel = document.getElementById('musicLabel');
+            playBtn.addEventListener('click', () => {
+                if (!playing) { tracks[curTrack].play(); playBtn.innerHTML = '<i class="fas fa-pause"></i>'; }
+                else { tracks[curTrack].pause(); playBtn.innerHTML = '<i class="fas fa-play"></i>'; }
+                playing = !playing;
+            });
+            nextBtn.addEventListener('click', () => {
+                tracks[curTrack].pause();
+                curTrack = (curTrack + 1) % 3;
+                if (playing) tracks[curTrack].play();
+                musicLabel.innerText = ['🌀 Quantum Remediation','⚛️ Miskonsepsi','🌌 Spin Kuantum'][curTrack];
+            });
+
+            // ---------- NAVIGASI ----------
+            const navs = document.querySelectorAll('.nav-icon');
+            const pages = document.querySelectorAll('.page');
+            navs.forEach(n => {
+                n.addEventListener('click', () => {
+                    let page = n.getAttribute('data-page');
+                    pages.forEach(p => p.classList.remove('active-page'));
+                    document.getElementById(page).classList.add('active-page');
+                    navs.forEach(x => x.classList.remove('active'));
+                    n.classList.add('active');
+                });
+            });
+            document.querySelectorAll('[data-nav]').forEach(b => {
+                b.addEventListener('click', () => {
+                    let page = b.getAttribute('data-nav');
+                    pages.forEach(p => p.classList.remove('active-page'));
+                    document.getElementById(page).classList.add('active-page');
+                });
+            });
+
+            // ---------- MATERI ----------
+            const materiFull = [
+                { judul: '1. Spin Bukan Rotasi Klasik', isi: 'Spin adalah momentum sudut intrinsik, TIDAK ADA analogi klasik! Elektron memiliki spin 1/2. Miskonsepsi: "Elektron berputar seperti bola". FAKTA: Hasil pengukuran selalu diskrit ±ħ/2.' },
+                { judul: '2. Spin = Momentum Sudut Intrinsik', isi: 'Spin tidak bergantung pada ruang. Nilai eigen S² = s(s+1)ħ² dengan s=1/2 → S² = (3/4)ħ².' },
+                { judul: '3. Spin Up/Down Bukan Gerakan Fisik', isi: 'Spin up (Sz = +ħ/2) berarti searah medan magnet, BUKAN gerak ke atas. Spin down (Sz = -ħ/2) berlawanan arah.' },
+                { judul: '4. Komponen Spin Sz = ± ħ/2', isi: 'Hasil pengukuran SELALU diskrit. Probabilitas mengukur +ħ/2 untuk |ψ⟩ = a|+⟩ + b|-⟩ adalah |a|².' },
+                { judul: '5. Momentum Sudut Orbital (bilangan l)', isi: 'L = r × p. L² memiliki nilai eigen l(l+1)ħ² dengan l = 0,1,2,... BUKAN kontinu.' },
+                { judul: '6. Kuantisasi Ruang (m dari -l sampai +l)', isi: 'Bilangan m = -l,...,+l. Komponen L_z = mħ. Hanya orientasi tertentu yang diizinkan - ini yang disebut KUANTISASI RUANG.' },
+                { judul: '7. Momentum Sudut Total J = L + S', isi: 'J = L + S. Nilai j terkuantisasi: |l-s| ≤ j ≤ l+s. Untuk l=1, s=½ → j = ½ atau ³/₂.' },
+                { judul: '8. Eksperimen Stern-Gerlach', isi: 'Berkas atom terbelah DUA dalam medan tak homogen. Bukti spin terkuantisasi, BUKAN rotasi klasik.' }
+            ];
+
+            const materiListDiv = document.getElementById('materiList');
+            const materiKontenDiv = document.getElementById('materiKonten');
+            const isiMateriDetail = document.getElementById('isiMateriDetail');
+            const backBtn = document.getElementById('backToMateri');
+
+            materiFull.forEach((m, idx) => {
+                let item = document.createElement('div');
+                item.className = 'materi-item';
+                item.innerText = m.judul;
+                item.addEventListener('click', () => {
+                    materiListDiv.style.display = 'none';
+                    materiKontenDiv.style.display = 'block';
+                    isiMateriDetail.innerHTML = `<h3 style="font-size:2.2rem; margin-bottom:25px;">${m.judul}</h3><p style="font-size:1.4rem; line-height:1.8; white-space:pre-line;">${m.isi}</p>`;
+                });
+                materiListDiv.appendChild(item);
+            });
+
+            backBtn.addEventListener('click', () => {
+                materiListDiv.style.display = 'flex';
+                materiKontenDiv.style.display = 'none';
+            });
+
+            // ---------- SIM 1: Stern-Gerlach ----------
+            const sgCanvas = document.getElementById('sgCanvas');
+            const sgCtx = sgCanvas.getContext('2d');
+            let sgParticles = [];
+            let up = 0, down = 0;
+            
+            const thetaSlider = document.getElementById('thetaSlider');
+            const phiSlider = document.getElementById('phiSlider');
+            const thetaValue = document.getElementById('thetaValue');
+            const phiValue = document.getElementById('phiValue');
+            const sgAxis = document.getElementById('sgAxis');
+            const probDisplay = document.getElementById('probDisplay');
+            const sgLog = document.getElementById('sgLog');
+            const sgExplanationText = document.getElementById('sgExplanationText');
+            const sgProbabilityText = document.getElementById('sgProbabilityText');
+            const sgEffectText = document.getElementById('sgEffectText');
+
+            function addSGLog(message) {
+                let entry = document.createElement('div');
+                entry.className = 'log-entry';
+                entry.innerText = '⏱️ ' + new Date().toLocaleTimeString() + ' - ' + message;
+                sgLog.appendChild(entry);
+                sgLog.scrollTop = sgLog.scrollHeight;
+                if(sgLog.children.length > 8) sgLog.removeChild(sgLog.children[0]);
+            }
+
+            function calculateProbabilities() {
+                let theta = parseInt(thetaSlider.value);
+                let phi = parseInt(phiSlider.value);
+                let axis = sgAxis.value;
+                
+                thetaValue.innerText = theta + '°';
+                phiValue.innerText = phi + '°';
+                
+                let thetaRad = theta * Math.PI/180;
+                let phiRad = phi * Math.PI/180;
+                
+                let prob;
+                if(axis === 'z') {
+                    prob = Math.cos(thetaRad/2)**2;
+                    sgProbabilityText.innerText = `Pada sumbu Z: P(↑) = cos²(${theta/2}°) = ${prob.toFixed(3)}`;
+                } else if(axis === 'x') {
+                    prob = 0.5 * (1 + Math.sin(thetaRad)*Math.cos(phiRad));
+                    sgProbabilityText.innerText = `Pada sumbu X: P(↑) = ½(1 + sin${theta}° cos${phi}°) = ${prob.toFixed(3)}`;
+                } else {
+                    prob = 0.5 * (1 + Math.sin(thetaRad)*Math.sin(phiRad));
+                    sgProbabilityText.innerText = `Pada sumbu Y: P(↑) = ½(1 + sin${theta}° sin${phi}°) = ${prob.toFixed(3)}`;
+                }
+                
+                probDisplay.innerText = prob.toFixed(3);
+                sgExplanationText.innerText = `|ψ⟩ = cos(${theta/2}°)|+z⟩ + e^{i${phi}°} sin(${theta/2}°)|-z⟩`;
+                
+                let effect = '';
+                if(theta < 30) effect = 'θ kecil → spin hampir searah sumbu z, probabilitas up tinggi';
+                else if(theta > 150) effect = 'θ besar → spin hampir berlawanan sumbu z, probabilitas down tinggi';
+                else effect = 'θ sedang → spin superposisi, up dan down seimbang';
+                
+                sgEffectText.innerText = `🔄 ${effect}. φ = ${phi}° mempengaruhi fase.`;
+                
+                return prob;
+            }
+
+            thetaSlider.addEventListener('input', () => {
+                calculateProbabilities();
+                addSGLog(`θ = ${thetaSlider.value}°`);
+            });
+            
+            phiSlider.addEventListener('input', () => {
+                calculateProbabilities();
+                addSGLog(`φ = ${phiSlider.value}°`);
+            });
+            
+            sgAxis.addEventListener('change', () => {
+                calculateProbabilities();
+                addSGLog(`Sumbu: ${sgAxis.value.toUpperCase()}`);
+            });
+
+            function drawSG() {
+                sgCtx.clearRect(0,0,1400,750);
+                
+                let gradient = sgCtx.createLinearGradient(0,0,1400,750);
+                gradient.addColorStop(0, '#0a1440');
+                gradient.addColorStop(1, '#141f55');
+                sgCtx.fillStyle = gradient;
+                sgCtx.fillRect(0,0,1400,750);
+                
+                sgCtx.strokeStyle = '#ffd966';
+                sgCtx.lineWidth = 6;
+                sgCtx.setLineDash([15, 20]);
+                sgCtx.strokeRect(500, 120, 400, 500);
+                sgCtx.setLineDash([]);
+                
+                let prob = calculateProbabilities();
+                
+                sgParticles.forEach(p => {
+                    p.x += p.vx;
+                    
+                    if(p.x > 500 && p.x < 900) {
+                        if(p.spin === 1) p.y -= 2.8;
+                        else p.y += 2.8;
+                    }
+                    
+                    if(p.x > 910 && !p.counted) {
+                        if(p.y < 340) up++;
+                        else down++;
+                        p.counted = true;
+                        document.getElementById('sgUp').innerText = up;
+                        document.getElementById('sgDown').innerText = down;
+                    }
+                    
+                    sgCtx.shadowColor = p.spin === 1 ? '#3b82f6' : '#ef4444';
+                    sgCtx.shadowBlur = 20;
+                    
+                    let electronGradient = sgCtx.createRadialGradient(p.x-5, p.y-5, 2, p.x, p.y, 15);
+                    if(p.spin === 1) {
+                        electronGradient.addColorStop(0, '#93c5fd');
+                        electronGradient.addColorStop(1, '#1e3a8a');
+                    } else {
+                        electronGradient.addColorStop(0, '#fecaca');
+                        electronGradient.addColorStop(1, '#991b1b');
+                    }
+                    
+                    sgCtx.beginPath();
+                    sgCtx.arc(p.x, p.y, 14, 0, 2*Math.PI);
+                    sgCtx.fillStyle = electronGradient;
+                    sgCtx.fill();
+                    
+                    sgCtx.shadowBlur = 0;
+                    sgCtx.font = 'bold 22px Inter';
+                    sgCtx.fillStyle = 'white';
+                    sgCtx.fillText(p.spin === 1 ? '↑' : '↓', p.x-10, p.y-25);
+                });
+                
+                sgParticles = sgParticles.filter(p => p.x < 1400);
+                requestAnimationFrame(drawSG);
+            }
+            drawSG();
+
+            document.getElementById('sgShoot').addEventListener('click', () => {
+                let prob = calculateProbabilities();
+                for(let i=0;i<200;i++) {
+                    sgParticles.push({ 
+                        x: 200 + Math.random()*60,
+                        y: 340 + (Math.random()-0.5)*250,
+                        vx: 4.5 + Math.random()*2.5,
+                        spin: Math.random() < prob ? 1 : -1,
+                        counted: false
+                    });
+                }
+                addSGLog(`Tembak 200 elektron, prob up=${prob.toFixed(3)}`);
+            });
+            
+            document.getElementById('sgReset').addEventListener('click', () => { 
+                sgParticles = []; 
+                up = 0; 
+                down = 0; 
+                document.getElementById('sgUp').innerText = '0';
+                document.getElementById('sgDown').innerText = '0';
+                addSGLog('Reset semua partikel');
+            });
+
+            // ---------- SIM 2: Kuantisasi L ----------
+            const lCanvas = document.getElementById('lCanvas');
+            const lCtx = lCanvas.getContext('2d');
+            const lSlider = document.getElementById('lSlider');
+            const mSlider = document.getElementById('mSlider');
+            const lValue = document.getElementById('lValue');
+            const mValue = document.getElementById('mValue');
+            const Lmagnitude = document.getElementById('Lmagnitude');
+            const LzValue = document.getElementById('LzValue');
+            const thetaLValue = document.getElementById('thetaLValue');
+            const lLog = document.getElementById('lLog');
+            const lExplanationText1 = document.getElementById('lExplanationText1');
+            const lExplanationText2 = document.getElementById('lExplanationText2');
+            const lEffectText = document.getElementById('lEffectText');
+
+            function addLLog(message) {
+                let entry = document.createElement('div');
+                entry.className = 'log-entry';
+                entry.innerText = '⏱️ ' + new Date().toLocaleTimeString() + ' - ' + message;
+                lLog.appendChild(entry);
+                lLog.scrollTop = lLog.scrollHeight;
+                if(lLog.children.length > 8) lLog.removeChild(lLog.children[0]);
+            }
+
+            function updateLExplanation() {
+                let l = parseInt(lSlider.value);
+                let m = parseInt(mSlider.value);
+                
+                mSlider.min = -l;
+                mSlider.max = l;
+                if(m < -l) { mSlider.value = -l; m = -l; }
+                if(m > l) { mSlider.value = l; m = l; }
+                
+                lValue.innerText = l;
+                mValue.innerText = m;
+                
+                let Lmag = Math.sqrt(l*(l+1));
+                let Lz = m;
+                let theta = Math.acos(m / Math.sqrt(l*(l+1))) * 180/Math.PI;
+                if(isNaN(theta)) theta = 0;
+                
+                Lmagnitude.innerText = Lmag.toFixed(2);
+                LzValue.innerText = Lz.toFixed(2);
+                thetaLValue.innerText = theta.toFixed(1) + '°';
+                
+                lExplanationText1.innerText = `l = ${l} → |L| = √(${l}×${l+1})ħ = √${l*(l+1)} ħ = ${Lmag.toFixed(2)} ħ (TETAP)`;
+                lExplanationText2.innerText = `m = ${m} → Lz = ${m} ħ, θ = ${theta.toFixed(1)}° dari sumbu z`;
+                lEffectText.innerText = `🔄 m = ${m} dari rentang -${l} sampai +${l}`;
+                
+                return { l, m, Lmag, theta };
+            }
+
+            lSlider.addEventListener('input', () => {
+                let { l, m } = updateLExplanation();
+                addLLog(`l = ${l}, m = ${m}`);
+            });
+            
+            mSlider.addEventListener('input', () => {
+                let { l, m, theta } = updateLExplanation();
+                addLLog(`m = ${m}, θ = ${theta.toFixed(1)}°`);
+            });
+
+            function drawL() {
+                lCtx.clearRect(0,0,1400,750);
+                
+                let gradient = lCtx.createLinearGradient(0,0,1400,750);
+                gradient.addColorStop(0, '#0b1540');
+                gradient.addColorStop(1, '#151f50');
+                lCtx.fillStyle = gradient;
+                lCtx.fillRect(0,0,1400,750);
+                
+                let { l, m, Lmag, theta } = updateLExplanation();
+                
+                lCtx.beginPath();
+                lCtx.moveTo(700, 650);
+                lCtx.lineTo(700, 100);
+                lCtx.strokeStyle = '#ffffff80';
+                lCtx.lineWidth = 4;
+                lCtx.stroke();
+                
+                lCtx.beginPath();
+                lCtx.moveTo(690, 110);
+                lCtx.lineTo(700, 90);
+                lCtx.lineTo(710, 110);
+                lCtx.fillStyle = '#ffffff';
+                lCtx.fill();
+                lCtx.font = 'bold 36px Inter';
+                lCtx.fillStyle = '#ffffff';
+                lCtx.fillText('z', 720, 70);
+                
+                let scale = 140;
+                
+                for(let mi = -l; mi <= l; mi++) {
+                    let angle = Math.acos(mi / Math.sqrt(l*(l+1))) * 180/Math.PI;
+                    if(isNaN(angle)) angle = 90;
+                    
+                    let rad = angle * Math.PI/180;
+                    let length = Lmag * scale;
+                    
+                    let dx = length * Math.sin(rad) * 0.8;
+                    let dy = -length * Math.cos(rad);
+                    
+                    lCtx.beginPath();
+                    lCtx.moveTo(700, 300);
+                    lCtx.lineTo(700 + dx, 300 + dy);
+                    
+                    if(mi === m) {
+                        lCtx.strokeStyle = '#ffb86b';
+                        lCtx.lineWidth = 22;
+                    } else {
+                        lCtx.strokeStyle = '#3b82f640';
+                        lCtx.lineWidth = 10;
+                    }
+                    lCtx.stroke();
+                    
+                    if(mi === m) {
+                        let angleArrow = Math.atan2(dy, dx);
+                        let arrowX = 700 + dx * 0.85;
+                        let arrowY = 300 + dy * 0.85;
+                        
+                        lCtx.beginPath();
+                        lCtx.moveTo(arrowX, arrowY);
+                        lCtx.lineTo(arrowX - 60 * Math.cos(angleArrow - 0.3), arrowY - 60 * Math.sin(angleArrow - 0.3));
+                        lCtx.lineTo(arrowX - 60 * Math.cos(angleArrow + 0.3), arrowY - 60 * Math.sin(angleArrow + 0.3));
+                        lCtx.closePath();
+                        lCtx.fillStyle = '#ffb86b';
+                        lCtx.fill();
+                        
+                        lCtx.font = 'bold 40px Inter';
+                        lCtx.fillStyle = '#ffb86b';
+                        lCtx.fillText(`m = ${mi}`, 700 + dx + 60, 300 + dy - 50);
+                        
+                        lCtx.setLineDash([10, 10]);
+                        lCtx.beginPath();
+                        lCtx.moveTo(700 + dx, 300 + dy);
+                        lCtx.lineTo(700 + dx, 300);
+                        lCtx.strokeStyle = '#ffffff80';
+                        lCtx.lineWidth = 4;
+                        lCtx.stroke();
+                        
+                        lCtx.font = 'bold 30px Inter';
+                        lCtx.fillStyle = '#ffffff';
+                        lCtx.fillText(`Lz = ${mi} ħ`, 700 + dx + 10, 290);
+                        lCtx.setLineDash([]);
+                    }
+                }
+                
+                requestAnimationFrame(drawL);
+            }
+            drawL();
+
+            // ---------- SIM 3: J = L + S dengan SKALA 4.0 (SANGAT PANJANG) ----------
+            const jCanvas = document.getElementById('jCanvas');
+            const jCtx = jCanvas.getContext('2d');
+            
+            const thetaLSlider = document.getElementById('thetaLSlider');
+            const phiLSlider = document.getElementById('phiLSlider');
+            const thetaSSlider = document.getElementById('thetaSSlider');
+            const phiSSlider = document.getElementById('phiSSlider');
+            
+            const thetaLSliderVal = document.getElementById('thetaLSliderVal');
+            const phiLSliderVal = document.getElementById('phiLSliderVal');
+            const thetaSSliderVal = document.getElementById('thetaSSliderVal');
+            const phiSSliderVal = document.getElementById('phiSSliderVal');
+            const Jmagnitude = document.getElementById('Jmagnitude');
+            const jVectorSum = document.getElementById('jVectorSum');
+            const jLog = document.getElementById('jLog');
+            const jExplanationText1 = document.getElementById('jExplanationText1');
+            const jExplanationText2 = document.getElementById('jExplanationText2');
+            const jEffectText = document.getElementById('jEffectText');
+            const jRangeText = document.getElementById('jRangeText');
+
+            function addJLog(message) {
+                let entry = document.createElement('div');
+                entry.className = 'log-entry';
+                entry.innerText = '⏱️ ' + new Date().toLocaleTimeString() + ' - ' + message;
+                jLog.appendChild(entry);
+                jLog.scrollTop = jLog.scrollHeight;
+                if(jLog.children.length > 8) jLog.removeChild(jLog.children[0]);
+            }
+
+            function updateJExplanation() {
+                let thetaL = parseInt(thetaLSlider.value);
+                let phiL = parseInt(phiLSlider.value);
+                let thetaS = parseInt(thetaSSlider.value);
+                let phiS = parseInt(phiSSlider.value);
+                
+                thetaLSliderVal.innerText = thetaL + '°';
+                phiLSliderVal.innerText = phiL + '°';
+                thetaSSliderVal.innerText = thetaS + '°';
+                phiSSliderVal.innerText = phiS + '°';
+                
+                let thetaLRad = thetaL * Math.PI/180;
+                let phiLRad = phiL * Math.PI/180;
+                let thetaSRad = thetaS * Math.PI/180;
+                let phiSRad = phiS * Math.PI/180;
+                
+                let Lmag = Math.sqrt(2) * 130;
+                let Smag = Math.sqrt(0.75) * 130;
+                
+                let Lx = Lmag * Math.sin(thetaLRad) * Math.cos(phiLRad);
+                let Ly = Lmag * Math.sin(thetaLRad) * Math.sin(phiLRad);
+                let Lz = Lmag * Math.cos(thetaLRad);
+                
+                let Sx = Smag * Math.sin(thetaSRad) * Math.cos(phiSRad);
+                let Sy = Smag * Math.sin(thetaSRad) * Math.sin(phiSRad);
+                let Sz = Smag * Math.cos(thetaSRad);
+                
+                let Jx = Lx + Sx;
+                let Jy = Ly + Sy;
+                let Jz = Lz + Sz;
+                let Jmag = Math.sqrt(Jx*Jx + Jy*Jy + Jz*Jz);
+                
+                Jmagnitude.innerText = (Jmag/130).toFixed(2);
+                jVectorSum.innerText = (Jmag/130).toFixed(2) + ' ħ';
+                
+                jExplanationText1.innerText = `L = 1.41 ħ pada arah (θ=${thetaL}°, φ=${phiL}°)`;
+                jExplanationText2.innerText = `S = 0.87 ħ pada arah (θ=${thetaS}°, φ=${phiS}°)`;
+                jEffectText.innerText = `🔄 Hasil J = ${(Jmag/130).toFixed(2)} ħ (dengan skala 4.0, vektor sangat panjang)`;
+                
+                let Jmin = Math.abs(Math.sqrt(2) - Math.sqrt(0.75)).toFixed(2);
+                let Jmax = (Math.sqrt(2) + Math.sqrt(0.75)).toFixed(2);
+                jRangeText.innerText = `📏 Rentang J yang mungkin: dari |L-S| = ${Jmin} ħ sampai L+S = ${Jmax} ħ`;
+                
+                return { Lx, Ly, Lz, Sx, Sy, Sz, Jx, Jy, Jz, Jmag };
+            }
+
+            thetaLSlider.addEventListener('input', () => {
+                updateJExplanation();
+                addJLog(`θ_L = ${thetaLSlider.value}°`);
+            });
+            
+            phiLSlider.addEventListener('input', () => {
+                updateJExplanation();
+                addJLog(`φ_L = ${phiLSlider.value}°`);
+            });
+            
+            thetaSSlider.addEventListener('input', () => {
+                updateJExplanation();
+                addJLog(`θ_S = ${thetaSSlider.value}°`);
+            });
+            
+            phiSSlider.addEventListener('input', () => {
+                updateJExplanation();
+                addJLog(`φ_S = ${phiSSlider.value}°`);
+            });
+
+            function drawJ() {
+                jCtx.clearRect(0,0,1400,750);
+                
+                let gradient = jCtx.createLinearGradient(0,0,1400,750);
+                gradient.addColorStop(0, '#0c1645');
+                gradient.addColorStop(1, '#162055');
+                jCtx.fillStyle = gradient;
+                jCtx.fillRect(0,0,1400,750);
+                
+                let { Lx, Ly, Lz, Sx, Sy, Sz, Jx, Jy, Jz, Jmag } = updateJExplanation();
+                
+                let cx = 700, cy = 300;
+                let scale = 4.0;
+                
+                jCtx.beginPath();
+                jCtx.moveTo(cx, cy - 400);
+                jCtx.lineTo(cx, cy + 300);
+                jCtx.strokeStyle = '#ffffff40';
+                jCtx.lineWidth = 4;
+                jCtx.stroke();
+                
+                jCtx.font = 'bold 40px Inter';
+                jCtx.fillStyle = '#ffffff';
+                jCtx.fillText('z', cx + 15, cy - 420);
+                
+                function drawLongVector(x, y, dx, dy, dz, color, label, width) {
+                    let projx = x + dx * scale;
+                    let projy = y - dz * scale;
+                    
+                    jCtx.beginPath();
+                    jCtx.moveTo(x, y);
+                    jCtx.lineTo(projx, projy);
+                    jCtx.strokeStyle = color;
+                    jCtx.lineWidth = width;
+                    jCtx.stroke();
+                    
+                    let angle = Math.atan2(projy - y, projx - x);
+                    let arrowX = x + dx * scale * 0.85;
+                    let arrowY = y - dz * scale * 0.85;
+                    
+                    jCtx.beginPath();
+                    jCtx.moveTo(arrowX, arrowY);
+                    jCtx.lineTo(arrowX - 70 * Math.cos(angle - 0.3), arrowY - 70 * Math.sin(angle - 0.3));
+                    jCtx.lineTo(arrowX - 70 * Math.cos(angle + 0.3), arrowY - 70 * Math.sin(angle + 0.3));
+                    jCtx.closePath();
+                    jCtx.fillStyle = color;
+                    jCtx.fill();
+                    
+                    jCtx.font = 'bold 60px Inter';
+                    jCtx.fillStyle = color;
+                    jCtx.fillText(label, projx + 50, projy - 40);
+                }
+                
+                drawLongVector(cx, cy, Lx/130, Ly/130, Lz/130, '#3b82f6', 'L', 24);
+                drawLongVector(cx, cy, Sx/130, Sy/130, Sz/130, '#ec4899', 'S', 24);
+                drawLongVector(cx, cy, Jx/130, Jy/130, Jz/130, '#a855f7', 'J', 32);
+                
+                jCtx.beginPath();
+                jCtx.arc(cx, cy, Math.sqrt(2)*130*scale, 0, 2*Math.PI);
+                jCtx.strokeStyle = '#3b82f640';
+                jCtx.lineWidth = 3;
+                jCtx.setLineDash([10, 15]);
+                jCtx.stroke();
+                
+                jCtx.beginPath();
+                jCtx.arc(cx, cy, Math.sqrt(0.75)*130*scale, 0, 2*Math.PI);
+                jCtx.strokeStyle = '#ec489940';
+                jCtx.stroke();
+                jCtx.setLineDash([]);
+                
+                requestAnimationFrame(drawJ);
+            }
+            drawJ();
+
+            // ---------- PRE-TEST Four-Tier ----------
+            const fourTierQuestions = [
+                {
+                    q: "Spin elektron dalam mekanika kuantum adalah...",
+                    options: [
+                        "A. Elektron berputar pada porosnya seperti bola kecil",
+                        "B. Gerak elektron mengelilingi inti atom",
+                        "C. Momentum sudut intrinsik partikel",
+                        "D. Gaya magnet yang bekerja pada elektron"
+                    ],
+                    correct: 2,
+                    misconception: "Spin dianggap rotasi klasik"
+                },
+                {
+                    q: "Nilai komponen spin pada arah sumbu z (Sz) adalah...",
+                    options: [
+                        "A. Dapat bernilai kontinu dari -ħ sampai +ħ",
+                        "B. Hanya ±ħ/2",
+                        "C. Tergantung kecepatan elektron",
+                        "D. Selalu +ħ/2"
+                    ],
+                    correct: 1,
+                    misconception: "Spin dianggap kontinu seperti rotasi biasa"
+                },
+                {
+                    q: "Momentum sudut orbital L untuk bilangan kuantum l=2 memiliki besar...",
+                    options: [
+                        "A. 2ħ",
+                        "B. √6 ħ ≈ 2.45ħ",
+                        "C. 3ħ",
+                        "D. 0"
+                    ],
+                    correct: 1,
+                    misconception: "L = lħ (salah, sebenarnya √(l(l+1))ħ)"
+                },
+                {
+                    q: "Bilangan kuantum magnetik m untuk l=2 dapat bernilai...",
+                    options: [
+                        "A. 0,1,2 saja",
+                        "B. -2,-1,0,1,2",
+                        "C. -2 sampai +2 kontinu",
+                        "D. 0 sampai 2"
+                    ],
+                    correct: 1,
+                    misconception: "Tidak memahami kuantisasi ruang"
+                }
+            ];
+
+            const fourTierContainer = document.getElementById('fourTierContainer');
+            function renderFourTier() {
+                let html = '';
+                fourTierQuestions.forEach((q, idx) => {
+                    html += `<div class="tier-question">`;
+                    html += `<h4>Soal ${idx+1}: ${q.q}</h4>`;
+                    
+                    html += `<div class="tier-options">`;
+                    q.options.forEach((opt, optIdx) => {
+                        html += `<label class="tier-option"><input type="radio" name="q${idx}" value="${optIdx}"> ${opt}</label>`;
+                    });
+                    html += `</div>`;
+                    
+                    html += `<div class="confidence-level">`;
+                    html += `<p><strong>Tingkat keyakinan jawaban:</strong></p>`;
+                    html += `<label><input type="radio" name="conf${idx}" value="0"> 🙁 Menebak (0-25%)</label>`;
+                    html += `<label><input type="radio" name="conf${idx}" value="1"> 😐 Kurang yakin (26-50%)</label>`;
+                    html += `<label><input type="radio" name="conf${idx}" value="2"> 🙂 Yakin (51-75%)</label>`;
+                    html += `<label><input type="radio" name="conf${idx}" value="3"> 😊 Sangat yakin (76-100%)</label>`;
+                    html += `</div>`;
+                    
+                    html += `<div class="confidence-level">`;
+                    html += `<p><strong>Alasan memilih jawaban:</strong></p>`;
+                    html += `<label><input type="radio" name="reason${idx}" value="0"> A. Mengingat rumus/konsep</label>`;
+                    html += `<label><input type="radio" name="reason${idx}" value="1"> B. Penalaran logis</label>`;
+                    html += `<label><input type="radio" name="reason${idx}" value="2"> C. Intuisi/tebakan</label>`;
+                    html += `<label><input type="radio" name="reason${idx}" value="3"> D. Tidak tahu</label>`;
+                    html += `</div>`;
+                    
+                    html += `<div class="confidence-level">`;
+                    html += `<p><strong>Tingkat keyakinan alasan:</strong></p>`;
+                    html += `<label><input type="radio" name="confReason${idx}" value="0"> 🙁 Menebak</label>`;
+                    html += `<label><input type="radio" name="confReason${idx}" value="1"> 😐 Kurang yakin</label>`;
+                    html += `<label><input type="radio" name="confReason${idx}" value="2"> 🙂 Yakin</label>`;
+                    html += `<label><input type="radio" name="confReason${idx}" value="3"> 😊 Sangat yakin</label>`;
+                    html += `</div>`;
+                    
+                    html += `</div>`;
+                });
+                fourTierContainer.innerHTML = html;
+            }
+            renderFourTier();
+
+            // ---------- POST TEST 10 SOAL LENGKAP (SESUAI PERMINTAAN) ----------
+            const questions = [
+                { q: "1. Apa yang dimaksud dengan spin elektron dalam mekanika kuantum?", 
+                  opt: [
+                    "A. Elektron berputar pada porosnya seperti bola kecil bermuatan",
+                    "B. Elektron bergerak mengelilingi inti atom dengan kecepatan tertentu",
+                    "C. Spin adalah momentum sudut intrinsik yang merupakan sifat dasar partikel",
+                    "D. Spin adalah gaya yang menyebabkan elektron bergerak dalam atom"
+                  ], correct: 2 },
+                { q: "2. Nilai bilangan kuantum spin elektron adalah...", 
+                  opt: ["A. 0", "B. 1", "C. 1/2", "D. 3/2"], correct: 2 },
+                { q: "3. Keadaan spin up dan spin down pada elektron menunjukkan bahwa...", 
+                  opt: [
+                    "A. elektron berputar searah atau berlawanan arah jarum jam",
+                    "B. elektron memiliki dua kemungkinan orientasi spin terhadap medan magnet",
+                    "C. elektron bergerak ke atas atau ke bawah dalam atom",
+                    "D. elektron berada pada dua lintasan yang berbeda"
+                  ], correct: 1 },
+                { q: "4. Komponen spin pada arah z dari elektron hanya dapat bernilai...", 
+                  opt: ["A. 0 dan ħ", "B. ± ħ", "C. ± ħ/2", "D. ħ²"], correct: 2 },
+                { q: "5. Momentum sudut orbital elektron dalam mekanika kuantum ditentukan oleh bilangan kuantum...", 
+                  opt: ["A. n", "B. l", "C. m", "D. s"], correct: 1 },
+                { q: "6. (Soal gambar – tampilkan ilustrasi sederhana) Pilih pernyataan yang benar tentang momentum sudut orbital:", 
+                  opt: [
+                    "A. Momentum sudut orbital dapat bernilai sembarang",
+                    "B. Momentum sudut orbital terkuantisasi dan bergantung pada bilangan kuantum l",
+                    "C. Momentum sudut hanya bergantung pada massa elektron",
+                    "D. Momentum sudut selalu sama dengan lħ"
+                  ], correct: 1 },
+                { q: "7. (Soal gambar – tampilkan ilustrasi sederhana) Rentang nilai bilangan kuantum magnetik m adalah...", 
+                  opt: [
+                    "A. 0 sampai l",
+                    "B. -l sampai +l",
+                    "C. hanya −1 dan +1",
+                    "D. sembarang bilangan real"
+                  ], correct: 1 },
+                { q: "8. Momentum sudut total elektron merupakan kombinasi dari...", 
+                  opt: [
+                    "A. momentum linear dan momentum sudut",
+                    "B. momentum sudut orbital dan spin",
+                    "C. energi kinetik dan energi potensial",
+                    "D. massa dan momentum elektron"
+                  ], correct: 1 },
+                { q: "9. Eksperimen yang menunjukkan bahwa elektron memiliki dua keadaan spin adalah ...", 
+                  opt: [
+                    "A. eksperimen fotoelektrik",
+                    "B. eksperimen difraksi elektron",
+                    "C. eksperimen Stern-Gerlach",
+                    "D. eksperimen Michelson-Morley"
+                  ], correct: 2 },
+                { q: "10. Jika elektron berada pada keadaan spin up, maka artinya...", 
+                  opt: [
+                    "A. elektron bergerak ke atas dalam atom",
+                    "B. komponen spin pada arah z bernilai positif",
+                    "C. elektron berputar searah jarum jam",
+                    "D. energi elektron lebih besar"
+                  ], correct: 1 }
+            ];
+
+            const soalContainer = document.getElementById('soalContainer');
+            
+            function renderSoal() {
+                let html = '';
+                questions.forEach((q, i) => {
+                    html += `<div class="soal-box">`;
+                    html += `<p>${q.q}</p>`;
+                    q.opt.forEach((o, j) => {
+                        html += `<label><input type="radio" name="q${i}" value="${j}" style="transform: scale(1.2); margin-right: 15px;"> ${o}</label>`;
+                    });
+                    html += '</div>';
+                });
+                soalContainer.innerHTML = html;
+            }
+            renderSoal();
+
+            document.getElementById('resetPost').addEventListener('click', () => {
+                for(let i=0; i<questions.length; i++) {
+                    let radios = document.getElementsByName(`q${i}`);
+                    for(let j=0; j<radios.length; j++) {
+                        radios[j].checked = false;
+                    }
+                }
+                document.getElementById('postScore').innerHTML = '';
+            });
+
+            // ---------- PENYIMPANAN HASIL ----------
+            let results = JSON.parse(localStorage.getItem('quantumResults')) || [];
+
+            document.getElementById('submitPost').addEventListener('click', () => {
+                let name = document.getElementById('postName').value.trim();
+                if(name === '') { alert('Masukkan nama!'); return; }
+                
+                let score = 0;
+                for(let i=0;i<questions.length;i++) {
+                    let radios = document.getElementsByName(`q${i}`);
+                    for(let j=0;j<radios.length;j++) {
+                        if(radios[j].checked && j === questions[i].correct) score++;
+                    }
+                }
+                
+                let percentage = (score/questions.length*100).toFixed(1);
+                document.getElementById('postScore').innerHTML = `🎯 SKOR POST-TEST: ${score}/${questions.length} (${percentage}%)`;
+                
+                let existing = results.find(r => r.nama === name);
+                if(existing) {
+                    existing.postTest = `${score}/${questions.length}`;
+                    let preScore = existing.preTest ? parseInt(existing.preTest.split('/')[0]) : 0;
+                    let peningkatan = score - preScore;
+                    existing.peningkatan = `${peningkatan} poin (${peningkatan > 0 ? '+' : ''}${peningkatan})`;
+                } else {
+                    results.push({ 
+                        nama: name, 
+                        postTest: `${score}/${questions.length}`,
+                        preTest: '-',
+                        peningkatan: '-',
+                        miskonsepsi: '-'
+                    });
+                }
+                
+                localStorage.setItem('quantumResults', JSON.stringify(results));
+                renderTable();
+            });
+
+            document.getElementById('submitPretest').addEventListener('click', () => {
+                let name = currentUser;
+                let correct = 0;
+                let misconceptions = [];
+                
+                for(let i=0; i<fourTierQuestions.length; i++) {
+                    let radios = document.getElementsByName(`q${i}`);
+                    let answer = -1;
+                    for(let j=0; j<radios.length; j++) {
+                        if(radios[j].checked) answer = j;
+                    }
+                    
+                    if(answer === fourTierQuestions[i].correct) correct++;
+                    else if(answer !== -1) misconceptions.push(fourTierQuestions[i].misconception);
+                }
+                
+                document.getElementById('pretestResult').innerHTML = `✅ PRE-TEST: ${correct}/${fourTierQuestions.length} benar. Miskonsepsi terdeteksi: ${misconceptions.length}`;
+                
+                let existing = results.find(r => r.nama === name);
+                if(existing) {
+                    existing.preTest = `${correct}/${fourTierQuestions.length}`;
+                    existing.miskonsepsi = misconceptions.join('; ');
+                } else {
+                    results.push({ 
+                        nama: name, 
+                        preTest: `${correct}/${fourTierQuestions.length}`,
+                        postTest: '-',
+                        peningkatan: '-',
+                        miskonsepsi: misconceptions.join('; ')
+                    });
+                }
+                
+                localStorage.setItem('quantumResults', JSON.stringify(results));
+                renderTable();
+            });
+
+            function renderTable() {
+                let rows = '';
+                results.slice().reverse().forEach(r => {
+                    rows += `<tr><td>${r.nama}</td><td>${r.preTest || '-'}</td><td>${r.postTest || '-'}</td><td>${r.peningkatan || '-'}</td><td>${r.miskonsepsi || '-'}</td></tr>`;
+                });
+                document.getElementById('rekapTable').innerHTML = '<tr><th>Nama</th><th>Pre-Test</th><th>Post-Test</th><th>Peningkatan</th><th>Miskonsepsi</th></tr>' + rows;
+            }
+
+            document.getElementById('downloadCSV').addEventListener('click', () => {
+                let csv = "Nama,Pre-Test,Post-Test,Peningkatan,Miskonsepsi\n";
+                results.forEach(r => csv += `"${r.nama}",${r.preTest || '-'},${r.postTest || '-'},${r.peningkatan || '-'},"${r.miskonsepsi || '-'}"\n`);
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv'})); 
+                a.download = 'rekap_miskonsepsi_spin.csv'; 
+                a.click();
+            });
+            
+            document.getElementById('clearData').addEventListener('click', () => {
+                if(confirm('Hapus semua data?')) {
+                    results = [];
+                    localStorage.removeItem('quantumResults');
+                    renderTable();
+                }
+            });
+
+            renderTable();
+        })();
+    </script>
+</body>
+</html>
